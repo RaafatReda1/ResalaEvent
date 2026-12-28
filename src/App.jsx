@@ -11,13 +11,12 @@ import About from "./Components/About/About";
 import Speakers from "./Components/Speakers/Speakers";
 import Issues from "./Components/Issues/Issues";
 import Agenda from "./Components/Agenda/Agenda";
-import Form from "./Components/Form/Form";
 import ClosedRegistration from "./Components/ClosedRegistration/ClosedRegistration";
 import Footer from "./Components/Footer/Footer";
 import FloatingWhatsApp from "./Components/FloatingWhatsApp/FloatingWhatsApp";
 import { Analytics } from "@vercel/analytics/react";
 import { checkIsAdmin } from "./utils/checkIsAdmin";
-
+// main
 const Admin = lazy(() => import("./Components/Admin/Admin"));
 
 gsap.registerPlugin(ScrollTrigger);
@@ -83,8 +82,8 @@ function App() {
       }}
     >
       {/* Show nothing until auth check resolves — prevents public-site flash for admins */}
-      {!authChecking && (
-        isAdmin ? (
+      {!authChecking &&
+        (isAdmin ? (
           <Suspense
             fallback={
               <div className="min-h-screen flex items-center justify-center bg-slate-900 text-teal-400">
@@ -110,10 +109,7 @@ function App() {
             <FloatingWhatsApp />
             <Analytics />
           </>
-        )
-      )}
-      {/* Intro Loader Overlay — covers auth check delay too */}
-      {(isIntroActive || authChecking) && <Loader onComplete={handleIntroComplete} />}
+        ))}
     </div>
   );
 }
